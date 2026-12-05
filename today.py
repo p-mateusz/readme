@@ -483,7 +483,7 @@ def main():
             sys.exit("No cache/stats.json yet. Run once online first.")
         stats = json.loads(stats_file.read_text())
     else:
-        token = os.environ.get("ACCESS_TOKEN")
+        token = os.environ.get("ACCESS_TOKEN", "").strip()
         if not token:
             sys.exit("Set ACCESS_TOKEN to a GitHub token with 'repo' and 'read:user' scope.")
         stats = collect(token)
