@@ -26,8 +26,8 @@ jobs:
           ACCESS_TOKEN: ${{ secrets.ACCESS_TOKEN }}
         run: |
           if [ -z "$ACCESS_TOKEN" ]; then
-            echo "::warning::ACCESS_TOKEN is not set yet - see SETUP.md step 2. Skipping the rebuild."
-            exit 0
+            echo "::error::ACCESS_TOKEN is not configured. Add the PAT as an Actions secret named ACCESS_TOKEN."
+            exit 1
           fi
           python3 today.py
 
