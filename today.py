@@ -75,14 +75,14 @@ API = "https://api.github.com/graphql"
 
 THEMES = {
     "dark": {
-        "bg": "#0d1117", "border": "#30363d", "art": "#58a6ff", "title": "#58a6ff",
-        "label": "#f778ba", "value": "#c9d1d9", "dim": "#6e7681",
-        "green": "#3fb950", "orange": "#d29922", "purple": "#bc8cff",
+        "bg": "#0b1220", "border": "#273449", "art": "#67e8f9", "title": "#67e8f9",
+        "label": "#c084fc", "value": "#e2e8f0", "dim": "#718096",
+        "green": "#34d399", "orange": "#fbbf24", "purple": "#a5b4fc",
     },
     "light": {
-        "bg": "#ffffff", "border": "#d1d9e0", "art": "#0969da", "title": "#0969da",
-        "label": "#bf3989", "value": "#1f2328", "dim": "#818b98",
-        "green": "#1a7f37", "orange": "#9a6700", "purple": "#8250df",
+        "bg": "#f8fafc", "border": "#cbd5e1", "art": "#0369a1", "title": "#0369a1",
+        "label": "#7e22ce", "value": "#1e293b", "dim": "#64748b",
+        "green": "#15803d", "orange": "#b45309", "purple": "#6d28d9",
     },
 }
 
@@ -444,7 +444,18 @@ def text_line(x, y, parts, palette, default="value"):
             f'textLength="{columns * CHAR_W:.1f}" lengthAdjust="spacingAndGlyphs">{spans}</text>')
 
 
+def fit_art_height(art, target_rows):
+    if len(art) <= target_rows:
+        return art
+    if target_rows == 1:
+        return [art[len(art) // 2]]
+    last_index = len(art) - 1
+    return [art[round(i * last_index / (target_rows - 1))]
+            for i in range(target_rows)]
+
+
 def render(art, panel, palette):
+    art = fit_art_height(art, len(panel))
     art_w = max((len(line) for line in art), default=0)
     panel_w = max((sum(len(chunk) for _, chunk in line) for line in panel), default=0)
     width = round(PAD * 2 + art_w * CHAR_W + GUTTER + panel_w * CHAR_W)

@@ -68,6 +68,11 @@ python3 today.py --offline     # redraw from cached stats, no network
 open dark_mode.svg             # look at it
 ```
 
+## The colors
+
+The dark and light palettes are in `THEMES` near the top of `today.py`. Edit
+the hex colors there, then redraw the cards with `python3 today.py --offline`.
+
 ## The portrait
 
 ```bash
@@ -80,7 +85,8 @@ python3 today.py --offline                               # redraw the cards
 The single biggest improvement is a better source photo. Drop a tight,
 high-contrast head-and-shoulders crop in as `photo.png` and re-run. A wide
 shot with a bright background behind a dark subject - which is what the
-current avatar is - is the hardest case there is.
+current avatar is - is the hardest case there is. The card automatically
+fits the portrait's height to the text panel.
 
 If the photo is a JPEG, convert it first:
 
