@@ -33,18 +33,19 @@ to be a personal access token.
 3. Give it a long expiry, or you will be back here in 30 days.
 4. Copy the token.
 
-Then hand it to the repository:
+Add it as an environment secret named `ACCESS_TOKEN` in the environment
+`ACCESS_TOKEN`:
 
 ```bash
-gh secret set ACCESS_TOKEN --repo p-mateusz/p-mateusz
+gh secret set ACCESS_TOKEN --repo p-mateusz/readme --env ACCESS_TOKEN
 # paste the token when prompted
 ```
 
 ## 3. Run it once
 
 ```bash
-gh workflow run "Rebuild profile card" --repo p-mateusz/p-mateusz
-gh run watch --repo p-mateusz/p-mateusz
+gh workflow run "Rebuild profile card" --repo p-mateusz/readme
+gh run watch --repo p-mateusz/readme
 ```
 
 After that it rebuilds itself at 04:00 UTC every day.
