@@ -5,15 +5,15 @@ Four steps. The only fiddly one is the token.
 ## 1. Make the repository
 
 A profile README lives in a repository named exactly after your account, so
-this one has to be called `FrancisMarzynski`. GitHub then shows its README at
+this one has to be called `p-mateusz`. GitHub then shows its README at
 the top of your profile page.
 
 ```bash
-cd ~/Downloads/FrancisMarzynski
+cd ~/Downloads/p-mateusz
 git init -b main
 git add -A
 git commit -m "Profile card"
-gh repo create FrancisMarzynski --public --source=. --push
+gh repo create p-mateusz --public --source=. --push
 ```
 
 ## 2. Make a token
@@ -36,22 +36,22 @@ to be a personal access token.
 Then hand it to the repository:
 
 ```bash
-gh secret set ACCESS_TOKEN --repo FrancisMarzynski/FrancisMarzynski
+gh secret set ACCESS_TOKEN --repo p-mateusz/p-mateusz
 # paste the token when prompted
 ```
 
 ## 3. Run it once
 
 ```bash
-gh workflow run "Rebuild profile card" --repo FrancisMarzynski/FrancisMarzynski
-gh run watch --repo FrancisMarzynski/FrancisMarzynski
+gh workflow run "Rebuild profile card" --repo p-mateusz/p-mateusz
+gh run watch --repo p-mateusz/p-mateusz
 ```
 
 After that it rebuilds itself at 04:00 UTC every day.
 
 ## 4. Check your profile
 
-<https://github.com/FrancisMarzynski>
+<https://github.com/p-mateusz>
 
 ---
 

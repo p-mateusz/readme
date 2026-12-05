@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build the neofetch-style profile cards for github.com/FrancisMarzynski.
+"""Build the neofetch-style profile cards for github.com/p-mateusz.
 
 Asks the GitHub GraphQL API what the account looks like today, then draws
 two SVGs - one for light mode, one for dark. The README embeds both and the
@@ -19,38 +19,38 @@ from datetime import datetime, timezone
 # The static half of the card. Edit freely; nothing here is fetched.
 # ---------------------------------------------------------------------------
 
-TITLE = ("francis", "marzynski")          # rendered as francis@marzynski
-TAGLINE = "context before agents"         # sits under the title; "" to drop it
+TITLE = ("mateusz", "piechna")            # rendered as mateusz@piechna
+TAGLINE = "You have been faithful over a little; I will set you over much."  # sits under the title; "" to drop it
 
 # Uptime counts from here. Set it to your birth date and the card reports your
 # actual age, in years and months - deliberately not days, because a day count
 # is the birth date itself once someone subtracts it. Left empty it falls back
 # to how long the GitHub account has existed.
-BIRTH_DATE = "2008-06-15"
+BIRTH_DATE = "2008-08-01"
 
 STATIC = [
     ("section", "System"),
-    ("field", "OS", "macOS (Darwin 25.5), Ubuntu on servers"),
+    ("field", "OS", "macOS, iOS"),
     ("field", "Uptime", None),            # None = filled in from account age
-    ("field", "Editor", "Claude Code, VS Code"),
+    ("field", "Editor", "VS Code, Claude"),
 
     ("section", "Languages"),
-    ("field", "Programming", None),       # None = measured from your repos
+    ("field", "Programming", "Python, TypeScript, JavaScript, HTML, CSS"),  # None = measured from your repos
     ("field", "Markup and data", "Markdown, JSON, YAML, SQL"),
-    ("field", "Spoken", "Polish, English, some Spanish"),
+    ("field", "Spoken", "native Polish, proficient English, basic Spanish"),
 
     ("section", "Focus"),
-    ("field", "Building", "ShowUp, a cold-email service (in development)"),
-    ("field", "Also building", "operating-memory"),
-    ("field", "Field", "AI engineering"),
+    ("field", "Building", "Moc Nauki, all in one tool for students"),
+    ("field", "Also building", "iSzkic"),
+    ("field", "Field", "AI engineering, backend"),
     ("field", "Stack", "Python, SQLite, agent pipelines"),
     ("field", "Interests", "memory systems for LLM agents"),
     ("field", "Approach", "AI-pilled, agent-first"),
     ("field", "Based in", "Warsaw, Poland"),
 
     ("section", "Contact"),
-    ("field", "Email", "francis.marzynski@ail-agency.com"),
-    ("field", "GitHub", "github.com/FrancisMarzynski"),
+    ("field", "Email", "kontakt@moc-nauki.pl"),
+    ("field", "GitHub", "github.com/p-mateusz"),
 ]
 
 # Lines of code is the least trustworthy number on the card: a repo with a
@@ -62,7 +62,7 @@ STATIC = [
 # line from the card entirely.
 SHOW_LINES_OF_CODE = False
 MAX_LINES_PER_COMMIT = 1000
-EXCLUDE_REPOS = []          # e.g. ["FrancisMarzynski/some-repo"]
+EXCLUDE_REPOS = []          # e.g. ["p-mateusz/some-repo"]
 
 ROOT = pathlib.Path(__file__).parent
 CACHE = ROOT / "cache"
