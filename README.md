@@ -6,7 +6,7 @@
 
 <a href="https://github.com/p-mateusz">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/p-mateusz/p-mateusz/main/dark_mode.svg">
-    <img alt="Mateusz Piechna's GitHub profile" src="https://raw.githubusercontent.com/p-mateusz/p-mateusz/main/light_mode.svg">
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/p-mateusz/readme/main/dark_mode.svg">
+    <img alt="Mateusz Piechna's GitHub profile" src="https://raw.githubusercontent.com/p-mateusz/readme/main/light_mode.svg">
   </picture>
 </a>
