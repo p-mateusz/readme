@@ -27,6 +27,7 @@ TAGLINE = "You have been faithful over a little; I will set you over much."  # s
 # is the birth date itself once someone subtracts it. Left empty it falls back
 # to how long the GitHub account has existed.
 BIRTH_DATE = "2008-08-01"
+PROFILE_REPOSITORY_COUNT = 8
 
 STATIC = [
     ("section", "System"),
@@ -382,7 +383,7 @@ def build_panel(stats):
 
     lines.append(section("GitHub stats"))
     lines.append(field("Repos", [
-        ("green", number(stats["repos"])),
+        ("green", number(PROFILE_REPOSITORY_COUNT)),
         ("dim", " {"), ("value", "forks: "), ("orange", number(stats["forks"])), ("dim", "}"),
         ("dim", "  |  "), ("value", "Stars: "), ("green", number(stats["stars"])),
     ]))
