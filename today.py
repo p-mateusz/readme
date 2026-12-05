@@ -19,8 +19,8 @@ from datetime import datetime, timezone
 # The static half of the card. Edit freely; nothing here is fetched.
 # ---------------------------------------------------------------------------
 
-TITLE = ("mateusz", "piechna")            # rendered as mateusz@piechna
-TAGLINE = "You have been faithful over a little; I will set you over much."  # sits under the title; "" to drop it
+TITLE = ("mateusz", "p")                  # rendered as mateusz@p
+TAGLINE = '"You have been faithful over a little; I will set you over much."'  # "" to drop it
 
 # Uptime counts from here. Set it to your birth date and the card reports your
 # actual age, in years and months - deliberately not days, because a day count
@@ -42,7 +42,7 @@ STATIC = [
 
     ("section", "Focus"),
     ("field", "Building", "Moc Nauki, all in one tool for students"),
-    ("field", "Also building", "iSzkic"),
+    ("field", "Also building", "iSzkic, undisclosed"),
     ("field", "Field", "AI engineering, backend"),
     ("field", "Stack", "Python, SQLite, agent pipelines"),
     ("field", "Interests", "memory systems for LLM agents"),
@@ -75,14 +75,14 @@ API = "https://api.github.com/graphql"
 
 THEMES = {
     "dark": {
-        "bg": "#0b1220", "border": "#273449", "art": "#67e8f9", "title": "#67e8f9",
-        "label": "#c084fc", "value": "#e2e8f0", "dim": "#718096",
-        "green": "#34d399", "orange": "#fbbf24", "purple": "#a5b4fc",
+        "bg": "#0d1117", "border": "#30363d", "art": "#58a6ff", "title": "#58a6ff",
+        "label": "#f85149", "value": "#c9d1d9", "dim": "#6e7681",
+        "green": "#3fb950", "orange": "#d29922", "red": "#f85149",
     },
     "light": {
-        "bg": "#f8fafc", "border": "#cbd5e1", "art": "#0369a1", "title": "#0369a1",
-        "label": "#7e22ce", "value": "#1e293b", "dim": "#64748b",
-        "green": "#15803d", "orange": "#b45309", "purple": "#6d28d9",
+        "bg": "#ffffff", "border": "#d1d9e0", "art": "#0969da", "title": "#0969da",
+        "label": "#cf222e", "value": "#1f2328", "dim": "#818b98",
+        "green": "#1a7f37", "orange": "#9a6700", "red": "#cf222e",
     },
 }
 
@@ -366,7 +366,7 @@ def build_panel(stats):
     left, right = TITLE
     lines.append([("title", f"{left}@{right} "), ("dim", RULE)])
     if TAGLINE:
-        lines.append([("purple", TAGLINE)])
+        lines.append([("red", TAGLINE)])
     lines.append([])
 
     for entry in STATIC:
@@ -400,7 +400,7 @@ def build_panel(stats):
     lines.append(field("Last push", [("value", stats["last_push"])]))
     lines.append([])
     lines.append([(kind, "\u2588\u2588\u2588") for kind in
-                  ("art", "label", "green", "orange", "purple", "value", "dim", "title")])
+                  ("art", "label", "green", "orange", "red", "value", "dim", "title")])
     lines.append([])
     lines.append([("dim", f"Last refreshed {stats['generated']} - private repos included")])
     return widen_rules(lines)
