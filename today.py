@@ -415,6 +415,7 @@ FONT_SIZE = 12.5
 CHAR_W = FONT_SIZE * 0.6
 LINE_H = 16.5
 PAD = 26
+GUTTER = 30
 
 
 def escape(text):
@@ -442,16 +443,20 @@ def text_line(x, y, parts, palette, default="value"):
             f'textLength="{columns * CHAR_W:.1f}" lengthAdjust="spacingAndGlyphs">{spans}</text>')
 
 
-def render(panel, palette):
+def render(art, panel, palette):
+    art_w = max((len(line) for line in art), default=0)
     panel_w = max((sum(len(chunk) for _, chunk in line) for line in panel), default=0)
-    width = round(PAD * 2 + panel_w * CHAR_W)
-    height = round(PAD * 2 + len(panel) * LINE_H)
+    width = round(PAD * 2 + art_w * CHAR_W + GUTTER + panel_w * CHAR_W)
+    height = round(PAD * 2 + max(len(art), len(panel)) * LINE_H)
 
-    panel_x = PAD
+    art_x = PAD
+    panel_x = PAD + art_w * CHAR_W + GUTTER
     top = PAD + FONT_SIZE
 
-    body = [text_line(panel_x, top + i * LINE_H, line, palette)
-            for i, line in enumerate(panel) if line]
+    body = [text_line(art_x, top + i * LINE_H, [("art", line)], palette)
+            for i, line in enumerate(art)]
+    body += [text_line(panel_x, top + i * LINE_H, line, palette)
+             for i, line in enumerate(panel) if line]
 
     return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" \
 viewBox="0 0 {width} {height}" font-family="{FONT}" font-size="{FONT_SIZE}">
@@ -484,10 +489,12 @@ def main():
         stats = collect(token)
         stats_file.write_text(json.dumps(stats, indent=2) + "\n")
 
+    art_file = ROOT / "ascii_art.txt"
+    art = art_file.read_text().rstrip("\n").split("\n") if art_file.exists() else []
     panel = build_panel(stats)
 
     for theme, palette in THEMES.items():
-        (ROOT / f"{theme}_mode.svg").write_text(render(panel, palette))
+        (ROOT / f"{theme}_mode.svg").write_text(render(art, panel, palette))
 
     print(f"{stats['repos']} repos, {number(stats['commits'])} commits, "
           f"{number(stats['stars'])} stars, {number(stats['added'] - stats['removed'])} net lines")

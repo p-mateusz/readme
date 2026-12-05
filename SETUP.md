@@ -68,6 +68,26 @@ python3 today.py --offline     # redraw from cached stats, no network
 open dark_mode.svg             # look at it
 ```
 
+## The portrait
+
+```bash
+python3 make_ascii.py --preview                          # try settings
+python3 make_ascii.py --box 120,50,240,260 --gamma 0.6   # tune the crop
+python3 make_ascii.py                                    # save it
+python3 today.py --offline                               # redraw the cards
+```
+
+The single biggest improvement is a better source photo. Drop a tight,
+high-contrast head-and-shoulders crop in as `photo.png` and re-run. A wide
+shot with a bright background behind a dark subject - which is what the
+current avatar is - is the hardest case there is.
+
+If the photo is a JPEG, convert it first:
+
+```bash
+sips -s format png yourphoto.jpg --out photo.png
+```
+
 ## The line count
 
 `Lines of code` is the least trustworthy number on the card. A single
