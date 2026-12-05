@@ -4,9 +4,10 @@ Four steps. The only fiddly one is the token.
 
 ## 1. Make the repository
 
-A profile README lives in a repository named exactly after your account, so
-this one has to be called `p-mateusz`. GitHub then shows its README at
-the top of your profile page.
+This project can stay in a repository named `readme`. GitHub only displays a
+profile README from a separate public repository named exactly after your
+account (`p-mateusz`). To show this card on your profile, create that profile
+repository and put a README there that embeds the SVGs generated here.
 
 ```bash
 cd ~/Downloads/p-mateusz
@@ -22,14 +23,12 @@ The card counts private repositories, and the Action needs permission to ask
 about them. A default `GITHUB_TOKEN` cannot see across repositories, so it has
 to be a personal access token.
 
-1. Go to <https://github.com/settings/tokens?type=beta> and choose
-   **Generate new token** (classic works too; the scopes below are the classic
-   names).
-2. Tick **`repo`** and **`read:user`**.
-   - `repo` is what lets it count private repositories.
-   - `read:user` is what makes the commit total work. Without it GitHub
-     silently returns zero commits and the script falls back to counting only
-     your own repositories.
+1. Create a personal access token. A classic token needs the **`repo`** and
+   **`read:user`** scopes.
+2. If you use a fine-grained token, set **Repository access** to **All
+   repositories** (not only `readme`) and grant read access to repository
+   metadata and contents. A token limited to this repository makes the card
+   report only one repository.
 3. Give it a long expiry, or you will be back here in 30 days.
 4. Copy the token.
 
